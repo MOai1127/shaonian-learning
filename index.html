@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><!-- 教材維護偏好：供 Claude 與其他工具編修。使用 UTF-8、標準 HTML/CSS/JavaScript，保留單檔與離線操作，兼顧觸控、鍵盤及窄螢幕。 --><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>少年筆耕：故事偵探任務｜V4.1.8.0</title>
+<title>少年筆耕：故事偵探任務｜V4.1.10.0</title>
 <style>
 :root{--bg:#F6EEDC;--pp:#FFF9EB;--ink:#3B2616;--mu:#7A6248;--ac:#B9792B;--ab:#23304A;--ln:#D9C6A2;--ls:#F3DFB6;--ok:#4F7A4A;--okb:#E3EED8;--bad:#A8412E;--badb:#F5DDD5;--glow:#FFD27A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171C2B;--pp:#232C42;--ink:#F2E6CF;--mu:#B9A988;--ac:#E0A44E;--ab:#9DB4E0;--ln:#3A4764;--ls:#3B3220;--ok:#8DC48A;--okb:#1F3524;--bad:#EE9A86;--badb:#412620;--glow:#E0A44E;color-scheme:dark}}
@@ -1409,6 +1409,44 @@ body .scene-line p,body .life-card p,body .scene-line b,body .life-card b{color:
 .student-role .final-reading{max-width:1320px;margin:auto}
 .recap-heading{font-size:1.1em;color:var(--ac)}
 @media(max-width:760px){.final-reading .ending{display:block!important}.scene-line{grid-template-columns:1fr}}
+</style><style>
+#class-toggle::before{display:none!important}
+header #class-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:7px;border-radius:9px}
+header #class-toggle svg{width:22px;height:22px}
+header #class-toggle[aria-expanded=true]{background:#efd18b;color:#18243a}
+.scene-groups{display:grid;gap:12px;margin:0 0 14px;grid-template-columns:minmax(0,1fr)}
+.scene-groups.single-side{grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(280px,24vw,500px)),1fr))}
+.scene-groups .scene-line{margin:0;min-width:0;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);gap:7px}
+.both-sides .scene-line{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #53627a;padding-top:10px}
+.scene-groups .pair-face{gap:10px}
+.scene-groups .pair-face img{width:clamp(48px,5vw,84px);height:auto}
+.scene-groups .scene-line p{line-height:1.6}
+.life-sheet .scene-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+#student-view .job-note{background:#333023;color:#ffdf8d;border-left:4px solid #e4bf6a;padding:12px;border-radius:8px}
+#student-view .job-badge{display:block;font-size:16px;font-weight:bold;color:#ffdf8d;margin-bottom:5px}
+#student-view .group-trail-event[data-peer] .topic-actions{display:none}
+#student-view .group-trail-event[data-peer] textarea{background:transparent;min-height:48px;opacity:1}
+#student-view .group-trail-event[data-peer] button:disabled{opacity:1}
+#student-view .group-trail-event[data-mine]{border-left:4px solid #f0c475;padding-left:12px}
+@media(max-width:560px){.both-sides .scene-line,.life-sheet .scene-line{grid-template-columns:minmax(0,1fr)}header #class-toggle{padding:4px;min-width:32px}}
+</style><style>
+.life-card,.life-sheet{container-type:inline-size;min-width:0}
+.life-card{margin:0 0 14px;line-height:1.55}
+.life-card .scene-line,.life-sheet .scene-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.life-card .scene-line>div,.life-sheet .scene-line>div{display:flex;flex-direction:column;gap:10px}
+:is(.life-card,.life-sheet) .scene-line>div.side-s{border-color:#92c58b}
+:is(.life-card,.life-sheet) .scene-line>div.side-f{border-color:#ecc669;background:#303a50}
+body :is(.life-card,.life-sheet) h3{margin:0;color:#fff4d5!important}
+.life-card small{font-size:.9em;color:#ceddf4}
+.life-card .life-value p{background:#182338;border:1px solid #53627a;border-radius:8px;padding:8px 12px;min-height:1.5em}
+.life-card .life-feeling,.life-form .emotion-life{margin-top:auto}
+.life-card .pair-face{font-weight:bold;color:#fff5db;margin-top:4px}
+.life-card .pair-face svg{width:46px;height:46px}
+@container(max-width:520px){.life-card .scene-line,.life-sheet .scene-line{grid-template-columns:minmax(0,1fr)}}
+.drive-panel [data-progress]{background:#192436;color:#fff4d7;padding:10px;border-left:4px solid #deb66b;overflow-wrap:anywhere}
+.drive-panel [data-progress][data-ready=yes]{border-color:#82d1ac}
+.drive-panel button:disabled{opacity:.6}
+.drive-panel .drive-help a{color:#bbdaff;text-decoration:underline;display:inline-block;padding:6px}
 </style></head><body>
 <header><div class="header-left"><button class="bt" data-go="0">少年筆耕：故事偵探任務</button></div><div class="header-right"><button id="board-type-toggle" type="button" aria-pressed="false" title="切換電子白板大字模式">大字</button><button id="directory-toggle" type="button" aria-expanded="false" aria-controls="directory"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>目錄</button><button id="sd" type="button" aria-label="音效" title="關閉音效" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="fullscreen-toggle" type="button" title="全螢幕" aria-label="全螢幕"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>全螢幕</span></button></div><div id="directory" hidden><nav id="steps" aria-label="關卡目錄"></nav></div></header>
 <main>
@@ -2369,7 +2407,7 @@ function renderNotes(){builtStages.add(3);
   const cards=lessonNote<2?roleTrail(role):`<div class="teacher-comparison" data-events="sf"></div><article class="task compare-final"><h3>觀點與行為統整</h3><p>挑一件事，分別說說父子最在乎什麼、實際做了什麼。哪個動作或哪句話支持你的判斷？</p><div class="chips"><button data-lesson="reveal:s" aria-expanded="${revealed.s}">${revealed.s?'收起':'展開'}敘里奧線索</button><button data-lesson="reveal:f" aria-expanded="${revealed.f}">${revealed.f?'收起':'展開'}父親線索</button></div></article><h3>同一件事，不同的感受</h3><p>回到剛才的事件，兩人各有什麼感受？</p>${emotionBlock(2)}<h3>誤會如何形成？</h3><p>爸爸看見了什麼？他還不知道哪件事？</p><h3>溝通與理解</h3><p>如果能再來一次，你希望誰先開口？他可以怎麼說？</p><div class="chips"><button data-lesson="nt:3">換個情境</button></div>`;
   content=`<div class="inquiry-layout work-reference"><div class="inquiry-talk"><div class="task partner-first"><b>小組討論、說說看</b><p class="partner-instruction">${lead}</p></div>${cards}</div><aside id="note-reference" ${noteReferenceOpen?'':'hidden'}>${notePageBlock(task,lines)}</aside></div>`;
 
- }else{content=`<div class="work-reference"><div class="life-form"><label>事件<input data-life="0" placeholder="例如：使用平板的時間" value="${htmlEsc(life[0])}"></label>${[['s','我',1,2],['f','家人',3,4]].map(x=>`<div class="character-note ${x[0]}"><h3>${x[1]}</h3>${lifeEmotionBlock(x[0])}<label>${x[0]==='s'?'我的觀點':'家人可能的觀點'}<textarea data-life="${x[2]}" rows="2">${htmlEsc(life[x[2]])}</textarea></label><label>${x[0]==='s'?'我的行動':'家人的行動'}<textarea data-life="${x[3]}" rows="2">${htmlEsc(life[x[3]])}</textarea></label></div>`).join('')}<label>結果<textarea data-life="5" rows="2">${htmlEsc(life[5])}</textarea></label><blockquote>如果可以重來，你會先問對方哪一句話？</blockquote></div><aside id="note-reference" ${noteReferenceOpen?'':'hidden'}><h3>參考情境</h3><p>孩子用平板查作業，家人走過時，只看到他在滑螢幕。也可以自願分享自己的經驗。</p></aside></div>`;}
+ }else{content=`<div class="work-reference"><div class="life-form"><label>事件<input data-life="0" placeholder="例如：使用平板的時間" value="${htmlEsc(life[0])}"></label>${[['s','我',1,2],['f','家人',3,4]].map(x=>`<div class="character-note ${x[0]}"><h3>${x[1]}</h3><label>${x[0]==='s'?'我的觀點':'家人可能的觀點'}<textarea data-life="${x[2]}" rows="2">${htmlEsc(life[x[2]])}</textarea></label><label>${x[0]==='s'?'我的行動':'家人的行動'}<textarea data-life="${x[3]}" rows="2">${htmlEsc(life[x[3]])}</textarea></label>${lifeEmotionBlock(x[0])}</div>`).join('')}<label>結果<textarea data-life="5" rows="2">${htmlEsc(life[5])}</textarea></label><blockquote>如果可以重來，你會先問對方哪一句話？</blockquote></div><aside id="note-reference" ${noteReferenceOpen?'':'hidden'}><h3>參考情境</h3><p>孩子用平板查作業，家人走過時，只看到他在滑螢幕。也可以自願分享自己的經驗。</p></aside></div>`;}
  noteRoot.innerHTML=`<div class="reading-title"><h2>第二關｜觀點與行為</h2><details class="compact-menu"><summary>${lessonNote+1}．${task.name} ▾</summary><div class="menu-panel">${noteTasks.map((x,i)=>`<button class="${lessonNote===i?'sel':''}" data-lesson="nt:${i}">${i+1} ${x.name}</button>`).join('')}</div></details><button type="button" class="pri phase-send" data-trail-publish>${lessonNote===3?'發布個人練習・每組分享一則':'發布本階段任務'}</button>${lessonNote<2?'<button type="button" class="phase-send" data-review-next>下一步・各組答案與表情</button>':''}${lessonNote===2?'<button class="phase-send" type="button" data-pair-review>各組答案與表情</button>':''}<p class="lead">${task.q}</p><button class="ref-trigger" data-lesson="noteRef" aria-controls="note-reference" aria-expanded="${noteReferenceOpen}">${noteReferenceOpen?'收起':'顯示'}${lessonNote===3?'參考情境':'課本'}</button></div>${lessonNote===3?'<details class="life-show"><summary>各組生活例子</summary><div data-life-results></div></details>':''}${content}<div class="lesson-bottom"><button data-go="1">← 故事與課文大意</button>${lessonNote<2&&!independentRole?'<button class="pri" data-review-next>各組答案與表情 →</button>':lessonNote<3?`<button class="pri" data-lesson="nt:${lessonNote+1}">下一步：${noteTasks[lessonNote+1].name} →</button>`:'<button class="pri" data-go="5">前往第三關 ▶</button>'}</div>`;document.dispatchEvent(new Event('paint-groups'));markNoteLines();if(lessonNote===3)refreshLifeEmotionVisibility();if(typeof syncNoteMode==='function')syncNoteMode();}
 const ratioLabels=['敘里奧','父親','訂單與收入'];
 const DEFAULT_DEMO_RATIO=[30,45,25];let demoRatio=[...DEFAULT_DEMO_RATIO];
@@ -2539,8 +2577,8 @@ renderNotes();}else if(a==='reveal'){noteAnchor=null;revealed[v]=!revealed[v];if
 $('#return-summary').onclick=()=>{if(!reviewed)showStory(true);navigate(1);};$('#t2 h2').textContent='第一關｜完整課本筆記';$('#n1').textContent='前往第二關 ▶';$('#n1').dataset.go='3';$('#t2 .book-continue').textContent='前往第二關 ▶';steps();
 // Classroom control (standalone student preview, optional real LAN server).
 const isStudent=new URLSearchParams(location.search).get('role')==='student';let studentView,teacherKey='',room='',lastState='',pollTimer=null;let localMode={mode:'wait',data:{},rev:0};const apiBase=!staticHosting&&!independentRole&&(location.protocol==='http:'||location.protocol==='https:')?'/api':'';
-const panel=document.createElement('div');panel.id='classroom-panel';panel.hidden=true;panel.innerHTML=`<h3>課堂控制 <button id="class-close" style="float:right">關閉</button></h3><p id="class-status" class="sub">單機模式｜可預覽學生端；跨裝置同步需啟動部署包。</p><div class="chips"><button id="class-start">建立課堂／QR Code</button><button data-class="wait">等待上課</button><button data-class="notes">開放筆記</button><button data-class="letter">書信任務</button><button id="class-preview">學生端預覽</button></div><div id="class-qr"></div><div id="class-results"></div>`;document.body.appendChild(panel);const control=document.createElement('button');control.id='class-toggle';control.textContent='課堂控制';const directoryBox=$('#directory');
-directoryBox.append(control);if(independentRole)control.hidden=true;
+const panel=document.createElement('div');panel.id='classroom-panel';panel.hidden=true;panel.innerHTML=`<h3>課堂控制 <button id="class-close" style="float:right">關閉</button></h3><p id="class-status" class="sub">單機模式｜可預覽學生端；跨裝置同步需啟動部署包。</p><div class="chips"><button id="class-start">建立課堂／QR Code</button><button data-class="wait">等待上課</button><button data-class="notes">開放筆記</button><button data-class="letter">書信任務</button><button id="class-preview">學生端預覽</button></div><div id="class-qr"></div><div id="class-results"></div>`;document.body.appendChild(panel);const control=document.createElement('button');control.id='class-toggle';control.title='課堂控制';control.className='header-icon';control.setAttribute('aria-label','課堂控制');control.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M5 8h5m4 0h5M5 12h9m4 0h1"/><circle cx="12" cy="8" r="1.7"/><circle cx="16" cy="12" r="1.7"/></svg>';const directoryBox=$('#directory');
+if(!independentRole&&!isStudent)$('#directory-toggle').before(control);
 function closeDirectory(){directoryBox.hidden=true;$('#directory-toggle').setAttribute('aria-expanded','false')}
 directoryBox.addEventListener('click',e=>{
  if(moving||studentRole||!e.target.closest('[data-final]'))return;
@@ -4144,9 +4182,25 @@ const CLASS_FIREBASE_CONFIG = {
  }
  document.body.classList.remove('student-attention');if(state.mode==='ending'){localMode=state;groupSession=null;studentView.innerHTML='<div class="student-content final-reading">'+endingHTML()+'</div>';return;}if(state.mode==='solution'){localMode=state;solutionView();return;}
  if(state.mode==='letter'&&localMode.mode==='letter'&&localMode.taskId===state.taskId&&studentView.querySelector('.writer')){localMode=state;return;}
- if(state.mode==='group'||state.mode==='gallery'){localMode=state;if(state.mode==='group')groupView(state);else galleryView(state);return;}const sameBook=state.mode==='notes'&&localMode.mode==='notes'&&localMode.data?.page===state.data?.page&&JSON.stringify({...localMode.data,ink:[]})===JSON.stringify({...state.data,ink:[]})&&studentView.querySelector('#student-book');if(sameBook){localMode=state;drawBookInk(state.data);return;}oldRender(state);if(state.mode==='notes'&&state.data?.ink)drawBookInk(state.data);if(studentWasSent())finishStudentTask();};
- studentSend=async function(answer){if(backend&&isStudent&&room){if(submitting||localMode.mode==='wait')return;const snapshot=localMode,group=myGroup,shared=snapshot.mode==='letter'?shareLetter():null,uid=backend.a.currentUser.uid;submitting=true;try{const changes={[`answers/${uid}/${snapshot.taskId||snapshot.rev}`]:{answer:String(answer).slice(0,5000),seat,rev:snapshot.rev,at:backend.db.serverTimestamp()}};if(shared)changes[`letters/${group}/${uid}`]=shared;await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),changes);if(localMode.rev===snapshot.rev){sentTasks.add(studentDraftKey());try{sessionStorage.setItem(studentDraftKey()+':sent','1')}catch{}finishStudentTask();}}catch{alert('提交未確認，作答已保留。請確認連線後再試。');}finally{submitting=false;}}else if(isStudent&&joined&&!room){if(localMode.mode==='wait'||(localMode.mode!=='group'&&studentWasSent()))return;bc?.postMessage({demoAnswer:answer});const shared=localMode.mode==='letter'?shareLetter():null;if(shared)sendDemo({type:'letter',id:studentId,data:shared});sentTasks.add(studentDraftKey());try{sessionStorage.setItem(studentDraftKey()+':sent','1')}catch{}finishStudentTask();}else{await oldSend(answer);if(studentWasSent())finishStudentTask();}};
+ if(state.mode==='group'||state.mode==='gallery'){localMode=state;if(state.mode==='group'){if(submittedGroup(state,groupData))showSubmitted();else groupView(state);}else galleryView(state);return;}const sameBook=state.mode==='notes'&&localMode.mode==='notes'&&localMode.data?.page===state.data?.page&&JSON.stringify({...localMode.data,ink:[]})===JSON.stringify({...state.data,ink:[]})&&studentView.querySelector('#student-book');if(sameBook){localMode=state;drawBookInk(state.data);return;}oldRender(state);if(state.mode==='notes'&&state.data?.ink)drawBookInk(state.data);if(studentWasSent())finishStudentTask();};
+ studentSend=async function(answer){if(backend&&isStudent&&room){if(submitting||localMode.mode==='wait')return;const snapshot=localMode,group=myGroup,shared=snapshot.mode==='letter'?shareLetter():null,uid=backend.a.currentUser.uid;submitting=true;try{const changes={[`answers/${uid}/${snapshot.taskId||snapshot.rev}`]:{answer:String(answer).slice(0,5000),seat,rev:snapshot.rev,at:backend.db.serverTimestamp()}};if(shared)changes[`letters/${group}/${uid}`]=shared;await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),changes);if(localMode.rev===snapshot.rev&&myGroup===group){sentTasks.add(studentDraftKey());try{sessionStorage.setItem(studentDraftKey()+':sent','1')}catch{}finishStudentTask();}}catch{alert('提交未確認，作答已保留。請確認連線後再試。');}finally{submitting=false;}}else if(isStudent&&joined&&!room){if(localMode.mode==='wait'||(localMode.mode!=='group'&&studentWasSent()))return;bc?.postMessage({demoAnswer:answer});if(localMode.mode==='group')sendDemo({type:'submitted',id:studentId,task:localMode.taskId});const shared=localMode.mode==='letter'?shareLetter():null;if(shared)sendDemo({type:'letter',id:studentId,data:shared});sentTasks.add(studentDraftKey());try{sessionStorage.setItem(studentDraftKey()+':sent','1')}catch{}finishStudentTask();}else{await oldSend(answer);if(studentWasSent())finishStudentTask();}};
  let queue=Promise.resolve(),answerCache={};
+ const marking=new Set();
+ function markSentGroups(){
+  if(!roomReady||!backend||isStudent)return;
+  const task=localMode.mode==='wait'?previousTask:localMode;
+  if(task?.mode!=='group'||task.data.key==='life'||!task.taskId)return;
+  const id=task.taskId;
+  for(const [uid,answers] of Object.entries(answerCache)){
+   const answer=answers?.[id];if(!answer)continue;
+   const g=groupNo(members[uid]?.group),tag=room+'/'+id+'/'+uid;
+   if(!g||marking.has(tag))continue;
+   marking.add(tag);
+   backend.db.set(dbRef('groups/'+g+'/_status/'+id),'sent').catch(()=>{
+    marking.delete(tag);showToast('已收到答案，但第 '+g+' 組黑屏未同步，請檢查連線。');
+   });
+  }
+ }
  function renderSubmissions(){
   const id=localMode.mode==='wait'?previousTask?.taskId:localMode.taskId;
   const rows=Object.entries(answerCache).flatMap(([uid,v])=>v?.[id]?[{...v[id],group:members[uid]?.group}]:[]).sort((a,b)=>b.at-a.at);
@@ -4242,7 +4296,12 @@ const CLASS_FIREBASE_CONFIG = {
  async function checkFolder(token){
   const r=await fetch('https://www.googleapis.com/drive/v3/files/'+folderID+'?supportsAllDrives=true&fields=id,trashed,capabilities(canAddChildren)',{headers:{Authorization:'Bearer '+token}});
   if(r.status===404)return false;
-  if(!r.ok)throw Error('無法開啟指定資料夾，請確認 Drive API、帳號與存取權限（'+r.status+'）');
+  if(!r.ok){
+   const err=await r.json().catch(()=>({})),reason=err.error?.errors?.[0]?.reason;
+   if(reason==='accessNotConfigured'||err.error?.details?.some(d=>d.reason==='SERVICE_DISABLED'))throw Error('請在下方開啟 Google Drive API，確認 shaonian-602 已啟用服務後重試。');
+   if(r.status===401)throw Error('Google 授權已失效，請重新連接。');
+   throw Error('無法讀取收件資料夾（'+r.status+'）。請確認教師帳號、Drive 授權及學校存取限制。');
+  }
   const v=await r.json();if(v.trashed||!v.capabilities?.canAddChildren)throw Error('教師帳號沒有在此資料夾新增檔案的權限');
   return v.id===folderID;
  }
@@ -4255,13 +4314,33 @@ const CLASS_FIREBASE_CONFIG = {
   const v=await r.json();if(!v.id||!v.parents?.includes(folderID))throw Error('未確認檔案位置');
  }
  const driveBox=document.createElement('details');
+ function driveSteps(){
+  const build=driveBox.querySelector('[data-build]'),connect=driveBox.querySelector('[data-connect]'),info=driveBox.querySelector('[data-progress]');
+  build.disabled=creatingRoom||roomReady;build.textContent=roomReady?'✓ 課堂已建立':creatingRoom?'正在建立課堂…':'① 建立 Firebase 課堂';
+  connect.disabled=!roomReady;connect.textContent=driveActive?'重新授權':'② 連接 Google Drive';
+  info.dataset.ready=driveActive?'yes':'no';
+  info.textContent=creatingRoom?'請完成教師登入。':roomReady?'課堂已建立，請按「連接 Google Drive」授權收件。':'第一步，請在這個分頁建立課堂。已在其他分頁開課，請回原分頁連接。';
+ }
  if(!isStudent){
-  driveBox.className='drive-panel';driveBox.innerHTML='<summary>書信收件｜Google Drive</summary><p>建立課堂後連接，並保持本頁開啟。信件含署名，請先確認資料夾只開放給授權者。</p><div class="chips"><a href="https://drive.google.com/drive/folders/'+folderID+'" target="_blank" rel="noopener">查看指定資料夾</a><button type="button" data-connect>連接 Google Drive</button></div><p data-progress role="status">尚未連接</p>';
+  driveBox.className='drive-panel';driveBox.innerHTML=`<summary>書信收件｜Google Drive</summary>
+   <p data-progress role="status"></p>
+   <div class="chips"><button type="button" data-build>① 建立 Firebase 課堂</button><button type="button" data-connect disabled>② 連接 Google Drive</button></div>
+   <p>請保持教師分頁開啟。信件含署名，請確認<a href="https://drive.google.com/drive/folders/${folderID}" target="_blank" rel="noopener">指定資料夾</a>只開放給授權者。</p>
+   <details class="drive-help"><summary>無法連接時，檢查 Google Cloud 設定</summary>
+   <p>使用建立課堂的同一個 Google 帳號完成授權。若跳出資料夾選擇器，請選取上方指定的資料夾。</p>
+   <p>專案 shaonian-602　確認已啟用雲端硬碟服務與資料夾選擇器。</p>
+   <a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/drive.googleapis.com?project=shaonian-602">Google Drive API ↗</a>
+   <a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/picker.googleapis.com?project=shaonian-602">Google Picker API ↗</a>
+   <p>若授權畫面遭拒，請確認學校帳號可用此應用程式。若應用程式為外部測試版，請檢查測試使用者。</p>
+   <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/audience?project=shaonian-602">授權對象 ↗</a>
+   <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/scopes?project=shaonian-602">資料存取權限（drive.file）↗</a></details>`;
+  driveBox.querySelector('[data-build]').onclick=()=>$('#class-start').click();
+  driveSteps();
   panel.querySelector('#class-qr').before(driveBox);
   driveBox.querySelector('[data-connect]').onclick=async e=>{
    const btn=e.currentTarget,info=driveBox.querySelector('[data-progress]');
    if(!roomReady){info.textContent='請先建立 Firebase 課堂';return;}
-   const session=room;btn.disabled=true;
+   const session=room;btn.disabled=true;info.textContent='請用教師帳號完成 Google 授權…';
    try{
     const provider=new backend.auth.GoogleAuthProvider();provider.addScope('https://www.googleapis.com/auth/drive.file');
     const result=await backend.auth.reauthenticateWithPopup(backend.a.currentUser,provider);
@@ -4269,10 +4348,10 @@ const CLASS_FIREBASE_CONFIG = {
     if(!token)throw Error('尚未取得 Drive 授權');
     if(!await checkFolder(token)){info.textContent='請在 Google 選擇器選取指定資料夾';await pickFolder(token);if(!await checkFolder(token))throw Error('沒有指定資料夾權限');}
     if(!roomReady||session!==room)return;
-    driveToken=token;driveActive=true;info.textContent='已連接，請保持教師頁面開啟';btn.textContent='重新授權';
+    driveToken=token;driveActive=true;info.dataset.ready='yes';info.textContent='已連接，請保持教師頁面開啟';btn.textContent='重新授權';
     if(localMode.mode==='letter')await sendState('letter',{},true,true);
     flushDrive();
-   }catch(e){info.textContent=e.message||'無法連接 Drive';}finally{btn.disabled=false;}
+   }catch(e){if(session!==room)return;info.dataset.ready='no';info.textContent=({'auth/popup-blocked':'請允許彈出視窗後再試。','auth/user-mismatch':'請選擇建立課堂時使用的 Google 帳號。','auth/popup-closed-by-user':'授權視窗已關閉，請再按連接。','auth/unauthorized-domain':'請確認 Firebase 已授權 '+location.hostname})[e.code]||e.message||'無法連接 Drive';driveBox.querySelector('.drive-help').open=true;}finally{if(session===room)btn.disabled=!roomReady;}
   };
  }
  async function flushDrive(){
@@ -4313,7 +4392,7 @@ const CLASS_FIREBASE_CONFIG = {
    const part=(g,k)=>data[g]?.[k==='s'?'inquiry0':'inquiry1']||{};
    const count=groups.filter(g=>[...sides].every(k=>part(g,k)['a'+i+k]&&part(g,k)['e'+i+k])).length;
    d.querySelector('small').textContent=count+' / '+groups.length+' 組完成';
-   const body=d.querySelector('div');
+   const body=d.querySelector('div');body.className=sides.length===1?'scene-groups single-side':'scene-groups both-sides';
    const draw=()=>{
     if(!d.open){body.replaceChildren();body._sig=null;return;}
     const sig=JSON.stringify(groups.map(g=>[g,...[...sides].map(k=>[part(g,k)['a'+i+k],part(g,k)['e'+i+k]])]));
@@ -4348,13 +4427,18 @@ const CLASS_FIREBASE_CONFIG = {
  function lifeCard(raw){
   let a;try{a=JSON.parse(raw)}catch{}
   if(!Array.isArray(a)||a.length!==8||a.some(v=>typeof v!=='string'))return '無法讀取例子';
-  return '<div class="life-card">'+['事件','我的觀點','我的行動','我的心情','對方的觀點','對方的行動','對方的心情','結果'].map((t,i)=>`<p><b>${t}</b>　${htmlEsc(a[i])}</p>`).join('')+'</div>';
+  const field=(label,i)=>`<div class="life-value"><small>${label}</small><p>${htmlEsc(a[i])}</p></div>`;
+  const side=(who,k,i)=>{
+   const face=emotionOptions('life').find(x=>x.label===a[i+2]);
+   return `<div class="side-${k}"><h3>${who}</h3>${field(i===1?'我的觀點':'對方可能的觀點',i)}${field(i===1?'我的行動':'對方的行動',i+1)}<div class="life-feeling"><small>${i===1?'我的情緒':'對方可能的情緒'}</small><span class="pair-face">${face?.art||''}${htmlEsc(a[i+2])}</span></div></div>`;
+  };
+  return `<div class="life-card">${field('事件',0)}<div class="scene-line">${side('我','s',1)}${side('對方','f',4)}</div>${field('結果',7)}</div>`;
  }
  function lifeView(){
   const g=myGroup,cache='life418:'+JSON.stringify([room||'preview',studentId,seat,g]);
-  const labels=['事件','我的觀點','我的行動','我的心情','對方可能的觀點','對方的行動','對方可能的心情','結果'];
+  const labels=['事件','我的觀點','我的行動','我的情緒','對方可能的觀點','對方的行動','對方可能的情緒','結果'];
   const field=i=>`<label>${labels[i]}${[3,6].includes(i)?'<select required><option value="">選擇心情</option>'+emotionOptions('life').map(x=>'<option>'+htmlEsc(x.label)+'</option>').join('')+'</select>':'<textarea rows="2" maxlength="120" required></textarea>'}</label>`;
-  studentView.innerHTML=`<div class="student-content collab-work"><h2>換個情境｜${g?'第 '+g+' 組':'等待分組'}</h2><p>想一想自己和家人或同學意見不同的經驗。可以改編故事，請勿填寫真實姓名。</p>${g?`<p>每人先寫一則，草稿留在這台裝置。討論後選一則，由一人分享給老師和組員，老師可投影給全班。</p><div data-chosen aria-live="polite"></div><form class="life-sheet">${field(0)}<div class="scene-line"><div class="side-s">${field(1)+field(2)+field(3)}</div><div class="side-f">${field(4)+field(5)+field(6)}</div></div>${field(7)}<button class="pri" type="submit">代表本組分享這一則</button><p role="status"></p></form>`:'等待老師確認組別。'}</div>`;
+  studentView.innerHTML=`<div class="student-content collab-work"><h2>換個情境｜${g?'第 '+g+' 組':'等待分組'}</h2><p>想一想自己和家人或同學意見不同的經驗。可以改編故事，請勿填寫真實姓名。</p>${g?`<p>每人先寫一則，草稿留在這台裝置。討論後選一則，由一人分享給老師和組員，老師可投影給全班。</p><div data-chosen aria-live="polite"></div><form class="life-sheet">${field(0)}<div class="scene-line"><div class="side-s"><h3>我</h3>${field(1)+field(2)+field(3)}</div><div class="side-f"><h3>對方</h3>${field(4)+field(5)+field(6)}</div></div>${field(7)}<button class="pri" type="submit">代表本組分享這一則</button><p role="status"></p></form>`:'等待老師確認組別。'}</div>`;
   groupSession=null;if(!g)return;
   const root=studentView.querySelector('.collab-work'),form=root.querySelector('form'),fields=[...form.querySelectorAll('textarea,select')],btn=form.querySelector('button'),msg=form.querySelector('[role=status]');
   try{const saved=JSON.parse(sessionStorage.getItem(cache));fields.forEach((x,i)=>x.value=saved?.[i]||'');}catch{}
@@ -4369,7 +4453,7 @@ const CLASS_FIREBASE_CONFIG = {
    if(btn.disabled||g!==myGroup||localMode.mode!=='group'||groupTaskKey()!=='life'||!root.isConnected)return;
    const values=fields.map(x=>x.value.trim()),value=JSON.stringify(values);
    if(values.some(x=>!x)||value.length>1000){msg.textContent='請填妥每一欄，並精簡內容。';return;}
-   if(!confirm('全組已選好這一則？每組只分享一則，送出後須請老師開放才能重選。'))return;
+   if(!confirm('全組已選好這一則？每組只分享一則，送出後整組平板會黑屏。須請老師開放才能重選。'))return;
    btn.disabled=true;msg.textContent='送出中…';
    try{
     if(backend&&room){
@@ -4401,7 +4485,7 @@ const CLASS_FIREBASE_CONFIG = {
    }
    if(!Object.keys(examples).length){alert('目前還沒有已確認的答案');return;}
    if(!confirm('將各組已確認的父子回答與表情分享給本課堂全班，並開啟比較任務。請先確認文字不含個人資料。'))return;
-   const ok=await sendState('group',{key:'inquiry2',step:2,examples,totalGroups:groupCount},false,localMode.mode==='group'&&localMode.data.key==='inquiry2');
+   const ok=await sendState('group',{key:'inquiry2',step:2,examples,totalGroups:groupCount});
    if(ok!==false){closeLessonDialog(d);showToast(roomReady?'已分享各組對照':'已傳至單機預覽');}
   };
   d.onchange=()=>{const g=d.querySelector('select').value;
@@ -4410,9 +4494,27 @@ const CLASS_FIREBASE_CONFIG = {
   d.onchange();openLessonDialog(d);
  }
  const groupTaskKey=()=>localMode.data?.key||'inquiry0';
- function setGroup(g,leader=false){const prev=myGroup,oldLeader=myLeader;myGroup=groupNo(g);myLeader=leader===true;if(prev!==myGroup){if(groupStop)groupStop();if(letterStop)letterStop();groupStop=letterStop=null;groupData={};sharedLetters={};if(myGroup&&backend&&room){groupStop=backend.db.onValue(dbRef('groups/'+myGroup),s=>{groupData=s.val()||{};refreshGroup();});letterStop=backend.db.onValue(dbRef('letters/'+myGroup),s=>{sharedLetters=s.val()||{};refreshGallery();});}}if(joined&&(prev!==myGroup||oldLeader!==myLeader)){statusMessage(myGroup?'第 '+myGroup+' 組・'+(myLeader?'組長':'組員'):'等待分組確認');if(['group','gallery','notes','puzzle'].includes(localMode.mode)||(localMode.mode==='letter'&&studentWasSent()))renderStudent(localMode);}}
- async function sendJoin(){if(!joined)return;const v={seat,group:String(chosenGroup)};if(backend&&room){const uid=backend.a.currentUser.uid,ref=dbRef('requests/'+uid);const existing=(await backend.db.get(ref)).val();if(!existing)await backend.db.set(ref,{...v,joinedAt:backend.db.serverTimestamp()});else if(existing.seat!==seat||existing.group!==v.group){throw Error('已登記其他座號或組別，請由老師調整');}backend.db.onValue(dbRef('members/'+uid),s=>{const m=s.val();memberInfo=m||{};setGroup(m?.group,m?.leader);});galleryStop=backend.db.onValue(dbRef('gallery'),s=>{gallery=s.val()||{};refreshGallery();});}else sendDemo({type:'join',id:studentId,...v});}
+ function updateMember(m){
+  const changed=memberInfo.jobs!==m?.jobs&&myGroup===groupNo(m?.group)&&myLeader===!!m?.leader;
+  memberInfo=m||{};setGroup(m?.group,m?.leader);
+  if(changed&&joined&&localMode.mode==='group'&&/^inquiry[01]$/.test(groupTaskKey()))renderStudent(localMode);
+ }
+ function setGroup(g,leader=false){const prev=myGroup,oldLeader=myLeader;myGroup=groupNo(g);myLeader=leader===true;if(prev!==myGroup){if(groupStop)groupStop();if(letterStop)letterStop();groupStop=letterStop=null;groupData={};sharedLetters={};if(myGroup&&backend&&room){const watched=myGroup;groupStop=backend.db.onValue(dbRef('groups/'+myGroup),s=>{if(watched===myGroup)groupSnapshot(s.val());});letterStop=backend.db.onValue(dbRef('letters/'+myGroup),s=>{sharedLetters=s.val()||{};refreshGallery();});}}if(joined&&(prev!==myGroup||oldLeader!==myLeader)){statusMessage(myGroup?'第 '+myGroup+' 組・'+(myLeader?'組長':'組員'):'等待分組確認');if(['group','gallery','notes','puzzle'].includes(localMode.mode)||(localMode.mode==='letter'&&studentWasSent()))renderStudent(localMode);}}
+ async function sendJoin(){if(!joined)return;const v={seat,group:String(chosenGroup)};if(backend&&room){const uid=backend.a.currentUser.uid,ref=dbRef('requests/'+uid);const existing=(await backend.db.get(ref)).val();if(!existing)await backend.db.set(ref,{...v,joinedAt:backend.db.serverTimestamp()});else if(existing.seat!==seat||existing.group!==v.group){throw Error('已登記其他座號或組別，請由老師調整');}backend.db.onValue(dbRef('members/'+uid),s=>{const m=s.val();updateMember(m);});galleryStop=backend.db.onValue(dbRef('gallery'),s=>{gallery=s.val()||{};refreshGallery();});}else sendDemo({type:'join',id:studentId,...v});}
  function statusMessage(t){const x=document.getElementById('student-status');if(x)x.textContent=t;}
+ function submittedGroup(state,data){
+  return state?.mode==='group'&&!!state.taskId&&(state.data.key==='life'?!!data?.life?.finding:!!data?._status?.[state.taskId]);
+ }
+ function showSubmitted(){
+  groupSession=null;blackScreen('本組已送出，請專心聽講');
+ }
+ function groupSnapshot(data){
+  const before=submittedGroup(localMode,groupData);groupData=data||{};
+  if(!joined||localMode.mode!=='group')return;
+  if(submittedGroup(localMode,groupData)){showSubmitted();return;}
+  if(before){renderStudent(localMode);return;}
+  refreshGroup();
+ }
  function refreshGroup(){if(!groupSession||localMode.mode!=='group'||!groupSession.root.isConnected)return;const data=groupData[groupSession.key]||{};groupSession.apply(data);}
  function saveGroup(key,field,value){if(!activeMember()||!allowedDevice(localMode)||localMode.mode!=='group'||groupTaskKey()!==key)return;const g=myGroup;if(backend&&room){backend.db.set(dbRef(`groups/${g}/${key}/${field}`),value).catch(()=>statusMessage('小組更新未確認，請檢查網路'));}else{(groupData[key]??={})[field]=value;sendDemo({type:'edit',id:studentId,key,field,value});}}
  function groupView(state){if(state.data.key==='life')return lifeView();if(state.data.totalGroups)groupCount=groupNo(state.data.totalGroups)||groupCount;const key=state.data.key,step=Number(state.data.step)||0,task=noteTasks[Math.max(0,Math.min(2,step))];studentView.innerHTML=`<div class="student-content collab-work"><h2>第 ${myGroup||'—'} 組｜${key==='puzzle'?'共同故事排序':htmlEsc(task.name)}</h2>${!myGroup?'<p>等待老師分組，分組後即可一起作答。</p>':`<p class="sub">${state.data.oneDevice?'每組一台：組長平板放在中央，大家共同討論、輪流操作。':'每題由一位組員代表繳交共識與表情。全組共用一份答案，按「修改」可更新。'}</p>${key==='puzzle'?'<div data-group-puzzle class="grid puzzle-board"></div>':`<p>${htmlEsc(task.q)}</p>${step===2?'<div data-paired></div>':''}<div class="collab-fields">${(step===2?[]:[step===0?0:1]).map(i=>[i===0?'敘里奧':'父親',i]).map(([n,i])=>`<article class="character-note ${i?'f':'s'}"><h3>${n}</h3><div class="group-emotions">${emotionGroups[step].map(e=>`<div class="group-trail-event" data-topic="${e}"><div><small>${e+1}．${htmlEsc(DEFAULT_EVENTS[e].t)}</small><p class="group-event-question">${htmlEsc(TRAIL_PROMPTS[i?'f':'s'][e][0])}</p><label>小組共識<textarea maxlength="1000" data-group-field="a${e}${i?'f':'s'}" rows="2" placeholder="討論後輸入共同答案，可引用課文證據"></textarea></label></div><button type="button" data-group-emotion="e${e}${i?'f':'s'}" data-role="${i?'father':'syrio'}">選擇情緒</button></div>`).join('')}</div></article>`).join('')}</div><label>我們的共同發現<textarea maxlength="1000" data-group-field="finding" rows="3"></textarea></label><details><summary>課本參考</summary>${task.p.map(pg=>pageBook(pg,[],'group-book-'+pg,false)).join('')}</details>`}<p data-group-status aria-live="polite">小組共同作答中</p>`}</div>`;if(!myGroup)return;
@@ -4426,6 +4528,26 @@ const CLASS_FIREBASE_CONFIG = {
   const notify=t=>{root.querySelector('[data-group-status]').textContent=t;};
   const fields=[...root.querySelectorAll('[data-group-field]')];
   const topics=[...root.querySelectorAll('[data-topic]')];
+  const jobs=topics.length&&!state.data.oneDevice&&memberInfo.jobs?JSON.parse(memberInfo.jobs):null;
+  if(jobs){
+   const note=document.createElement('p');note.className='job-note';
+   note.textContent='先和組員討論，由每題指定的同學記錄共識與表情。'+(jobs.extra.length?'第 '+jobs.extra.map(n=>n+1).join('、')+' 題全組共答，組長記錄。':'')+'全組完成後，由一人送出，整組平板會黑屏。';
+   const jumps=document.createElement('div');jumps.className='chips';jumps.append('我的討論題目');
+   for(const n of jobs.mine){
+    const jump=document.createElement('button');jump.type='button';jump.textContent='第 '+(n+1)+' 題';
+    jump.onclick=()=>topics.find(t=>Number(t.dataset.topic)===n)?.scrollIntoView({block:'center',behavior:'smooth'});
+    jumps.append(jump);
+   }
+   note.prepend(jumps);root.querySelector('h2').after(note);
+   for(const card of topics){
+    const n=Number(card.dataset.topic),who=jobs.owners[n],writer=who[0]===seat;
+    const x=card.querySelector('textarea');x._peer=!writer;
+    card.dataset[writer?'mine':'peer']='';
+    const badge=document.createElement('span');badge.className='job-badge';
+    badge.textContent=(jobs.extra.includes(n)?'全組共答・':who.length>1?who.join('、')+' 號合議・':'')+(writer?'由我記錄':who[0]+' 號記錄');
+    card.querySelector('small').before(badge);
+   }
+  }
   if(topics.length){
    const summary=document.createElement('div');summary.className='topic-count';summary.setAttribute('aria-live','polite');
    root.querySelector('h2').after(summary);
@@ -4444,7 +4566,7 @@ const CLASS_FIREBASE_CONFIG = {
     if(!pending.has(f))pending.set(f,{text:x.value,emotion:b?.dataset.value||''});
     return pending.get(f);
   }
-  async function confirmRow(x){
+  async function confirmRow(x){if(x._peer)return false;
    const f=x.dataset.groupField,b=faceFor(x),item=draft(x),changes={[f]:item.text.trim()};
    if(!changes[f]){message(x,'請先輸入回答');x.focus();return false;}
    if(b){if(!item.emotion){message(x,'請先選一個代表小組共識的表情');b.focus();return false;}changes[b.dataset.groupEmotion]=item.emotion;}
@@ -4458,6 +4580,11 @@ const CLASS_FIREBASE_CONFIG = {
    finally{btn.disabled=x.disabled=false;if(b)b.disabled=false;refreshGroup();}
   }
   for(const x of fields){
+   if(x.dataset.groupField==='finding'&&!state.data.oneDevice&&memberInfo.jobs){
+    x._peer=!myLeader;
+    const label=x.closest('label');label.firstChild.textContent='我們的共同發現'+(step===2?'':'（選填）')+(myLeader?'・由我代表全組記錄':'・由組長記錄');
+    if(!myLeader)x.placeholder='等待組長記錄共識';
+   }
    const btn=document.createElement('button');btn.type='button';btn.className='confirm-row';btn.textContent='確認';x._confirm=btn;
    const controls=document.createElement('div');controls.className='topic-actions';
    x._notice=document.createElement('span');x._notice.setAttribute('role','status');
@@ -4469,23 +4596,23 @@ const CLASS_FIREBASE_CONFIG = {
    btn.onclick=()=>{if(x.readOnly){draft(x);refreshGroup();x.focus();}else confirmRow(x);};
   }
   const submit=document.createElement('button');submit.type='button';submit.className='pri final-send';submit.dataset.finalSend='';
-  submit.textContent=studentWasSent()?'已提交・重新發送':board?'提交拼圖':'發送小組答案';root.append(submit);
+  submit.textContent=board?'提交拼圖並黑屏':'整組送出並黑屏';root.append(submit);
   submit.onclick=async()=>{
     if(board&&order.some(v=>!v)){notify('請先排好七張圖');return;}
     if(board&&backend&&room&&encodeOrder(order)!==groupData[key]?.order){notify('正在同步排序，請稍後再按提交');return;}
-    const open=fields.find(x=>x.dataset.groupField!=='finding'&&!x.readOnly);
+    const open=fields.find(x=>x.dataset.groupField!=='finding'&&(!x.readOnly||!x.value.trim()||!faceFor(x)?.dataset.value));
     if(open){message(open,'這題尚未繳交共識與表情');open.focus();return;}
     submit.disabled=true;
     try{
      const finding=fields.find(x=>x.dataset.groupField==='finding');
-     if(finding&&pending.has('finding')&&!(await confirmRow(finding)))return;
-     if(!root.isConnected)return;
-     if(step===2&&!finding?.value.trim()){message(finding,'請輸入共同發現');finding.focus();return;}
+     if(finding&&!finding._peer&&pending.has('finding')&&!(await confirmRow(finding)))return;
+     if(!root.isConnected||state.taskId!==localMode.taskId)return;
+     if(step===2&&!finding?.value.trim()){message(finding,finding._peer?'請等組長確認共同發現':'請輸入共同發現');finding.focus();return;}
      const rows=board?[order.map(v=>STORY_HT[Number(v)-1]).join(' → ')]:fields.filter(x=>x.value.trim()).map(x=>{
       const b=faceFor(x),i=Number(x.dataset.groupField[1]);
       return (b?DEFAULT_EVENTS[i].t+'（'+b.textContent.trim()+'）':'共同發現')+'：'+x.value.trim();
      });
-     if(!rows.length){notify('請先填寫小組答案');return;}
+     if(!rows.length){notify('請先填寫小組答案');return;}if(!confirm('確認送出全組答案？送出後整組平板會黑屏，等待老師發布下一個任務。'))return;
      const result='第 '+myGroup+' 組｜'+(board?'故事排序':task.name)+'\n'+rows.join('\n');
      await studentSend(result.length>5000?result.slice(0,4950)+'…（完整內容請見各組答案）':result);
     }finally{submit.disabled=false;}
@@ -4497,34 +4624,59 @@ const CLASS_FIREBASE_CONFIG = {
      rows[myGroup]=groupData;eventBoard(pair.querySelector('div'),rows,'sf',state.data.examples?'':String(myGroup));
      pair._id=id;}}
    for(const x of fields){
-    const f=x.dataset.groupField,d=pending.get(f),b=faceFor(x),locked=!d&&!!data[f]&&(!b||!!data[b.dataset.groupEmotion]);
-    if(document.activeElement!==x||locked)x.value=d?d.text:data[f]||'';
-    x.readOnly=locked;
-    x._reset.hidden=!d||!data[f]||x.disabled;
+    const f=x.dataset.groupField,d=x._peer?null:pending.get(f),b=faceFor(x),locked=!d&&!!data[f]&&(!b||!!data[b.dataset.groupEmotion]);
+    if(x._peer||document.activeElement!==x||locked)x.value=d?d.text:data[f]||'';
+    x.readOnly=locked||!!x._peer;x._confirm.disabled=!!x._peer;
+    if(x._peer){if(b)x.placeholder='等待組員記錄小組共識';x._confirm.hidden=true;}
+    x._reset.hidden=!!x._peer||!d||!data[f]||x.disabled;
     const status=locked?'sent':d?'editing':'empty';
     if(x._card.dataset.status!==status){
      x._card.dataset.status=status;x._notice.textContent=locked?'✓ 全組已繳交':d?'編輯中，尚未送出':'尚待確認';
     }
     x._confirm.textContent=locked?'修改':d&&data[f]?'確認修改':b?'確認並繳交':'確認共同發現';x._confirm.setAttribute('aria-label',(locked?'修改':'確認')+(f==='finding'?'共同發現':'第'+(1+Number(f[1]))+'題'));
-    if(b){b.disabled=locked||x.disabled;const id=d?d.emotion:data[b.dataset.groupEmotion];b.dataset.value=id||'';const o=emotionOptions(b.dataset.role).find(o=>o.id===id);b.innerHTML=o?o.art+'<span>'+htmlEsc(o.label)+'</span>':'選擇情緒';}
+    if(b){b.disabled=!!x._peer||locked||x.disabled;const id=d?d.emotion:data[b.dataset.groupEmotion];b.dataset.value=id||'';const o=emotionOptions(b.dataset.role).find(o=>o.id===id);b.innerHTML=o?o.art+'<span>'+htmlEsc(o.label)+'</span>':'選擇情緒';}
    }
    if(topics.length){const n=topics.filter(el=>el.dataset.status==='sent').length;
     root.querySelector('.topic-count').textContent='第 '+myGroup+' 組　已繳交 '+n+' / '+topics.length+' 題'+(Number.isInteger(state.data.focus)?'　｜　老師聚焦第 '+(state.data.focus+1)+' 題':'');
    }
-   if(board){const next=parseOrder(data.order);if(encodeOrder(next)!==encodeOrder(order)){order=next;pick=null;}draw();}}};refreshGroup();
+   if(topics.length)submit.disabled=topics.some(el=>el.dataset.status!=='sent');if(board){const next=parseOrder(data.order);if(encodeOrder(next)!==encodeOrder(order)){order=next;pick=null;}draw();}}};refreshGroup();
  }
  function sharedLetterHtml(v){return `<article class="shared-letter"><h3>${htmlEsc(v.seat)} 號的書信</h3><canvas class="shared-letter-canvas" width="620" height="877" hidden aria-label="書信原信紙預覽"></canvas>${String(v.body||'').split('\n').map(p=>`<p>${htmlEsc(p)}</p>`).join('')}</article>`;}
  function paintShared(root,v){const canvas=root.querySelector('.shared-letter-canvas');if(!canvas)return;paintLetter(canvas,v.seat+' 號',String(v.body||'').split('\n'),LETTER_THEMES.some(x=>x[0]===v.style)?v.style:'classic').then(fits=>{if(fits&&canvas.isConnected){canvas.hidden=false;root.querySelectorAll('.shared-letter p').forEach(p=>p.hidden=true);}}).catch(()=>{});}
  function refreshGallery(){if(!isStudent||!joined||!(localMode.mode==='gallery'||(localMode.mode==='letter'&&studentWasSent())))return;const host=studentView.querySelector('[data-gallery-content]');if(!host)return;const whole=localMode.mode==='gallery'&&localMode.data?.scope==='class';const entries=Object.entries(whole?gallery:sharedLetters);const openId=host.querySelector('details[open]')?.dataset.work;host.innerHTML=entries.length?entries.map(([id,v])=>`<details data-work="${htmlEsc(id)}" ${id===openId?'open':''}><summary>${htmlEsc(v.seat)} 號的書信</summary>${sharedLetterHtml(v)}${whole?`<button type="button" data-work-vote="${htmlEsc(id)}">想先欣賞這封信</button>`:''}</details>`).join(''):'<p>目前沒有可分享的作品。</p>';for(const d of host.querySelectorAll('details')){const v=(whole?gallery:sharedLetters)[d.dataset.work];if(d.open)paintShared(d,v);d.addEventListener('toggle',()=>{if(d.open)paintShared(d,v);});}}
  function galleryView(state){studentView.innerHTML=`<div class="student-content"><h2>${state.data?.scope==='class'?'全班作品交流':'小組作品交流'}</h2>${!myGroup?'<p>等待教師分組。</p>':'<div data-gallery-content></div><p data-vote-status aria-live="polite"></p>'}</div>`;studentView.onclick=e=>{const b=e.target.closest('[data-work-vote]');if(!b||!myGroup)return;const id=b.dataset.workVote;if(!cleanId(id)||!gallery[id])return;if(backend&&room)backend.db.set(dbRef('votes/'+backend.a.currentUser.uid),id).then(()=>studentView.querySelector('[data-vote-status]')&&(studentView.querySelector('[data-vote-status]').textContent='已登記選擇')).catch(()=>statusMessage('投票未確認'));else{sendDemo({type:'vote',id:studentId,work:id});studentView.querySelector('[data-vote-status]').textContent='已登記選擇';}};refreshGallery();}
- function finishStudentTask(){if(localMode.mode==='group'){const b=studentView.querySelector('[data-final-send]');if(b){b.disabled=false;b.textContent='已提交・重新發送';}const p=studentView.querySelector('[data-group-status]');if(p)p.textContent='已送出給老師';return;}if(localMode.mode==='letter'&&myGroup){document.querySelectorAll('dialog[open]').forEach(d=>{try{closeLessonDialog(d)}catch{}});document.body.classList.remove('student-attention');galleryView({data:{scope:'group'}});const h=studentView.querySelector('h2');if(h)h.textContent='書信已繳交｜小組作品交流';}else blackScreen('已完成，請專心聽講');}
+ function finishStudentTask(){if(localMode.mode==='group'){showSubmitted();return;}if(localMode.mode==='letter'&&myGroup){document.querySelectorAll('dialog[open]').forEach(d=>{try{closeLessonDialog(d)}catch{}});document.body.classList.remove('student-attention');galleryView({data:{scope:'group'}});const h=studentView.querySelector('h2');if(h)h.textContent='書信已繳交｜小組作品交流';}else blackScreen('已完成，請專心聽講');}
  function shareLetter(){if(!myGroup||!confirm('是否同意將這封信分享給同組同學，並由老師選擇是否在全班展示？分享時只顯示座號，不顯示署名。'))return null;return {seat,body:letterBody(letterParts).join('\n').slice(0,5000),style:letterStyle};}
  function drawBookInk(data){const summary=studentView.querySelector('[data-sync-summary]');if(data.summaryText&&!summary){const p=document.createElement('p');p.dataset.syncSummary='';p.textContent=data.summaryText;studentView.querySelector('.student-content')?.append(p);}else if(summary){summary.textContent=data.summaryText||'';summary.hidden=!data.summaryText;}const paper=studentView.querySelector('#student-book .evidence-paper');if(!paper)return;let canvas=paper.querySelector('.sync-book-ink');if(!canvas){canvas=document.createElement('canvas');canvas.className='sync-book-ink';canvas.width=1200;canvas.height=1504;paper.append(canvas);}const ctx=canvas.getContext('2d');ctx.clearRect(0,0,1200,1504);for(const a of data.ink||[]){if(!a||!Array.isArray(a.points)||!a.points.length)continue;ctx.save();ctx.globalAlpha=a.type==='highlight'?.30:1;ctx.globalCompositeOperation=a.type==='pixel'?'destination-out':'source-over';ctx.strokeStyle=ctx.fillStyle=a.color||'#000';ctx.lineWidth=Math.max(1,Math.min(100,a.size||3));ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();const [x,y]=a.points[0];if(a.type==='text'){drawTyped(ctx,a);ctx.restore();continue;}if(a.points.length===1){ctx.arc(x,y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();}else{ctx.moveTo(x,y);a.points.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke();}ctx.restore();}}
  function liveBookData(){const inNote=cur===3&&lessonNote<3,integrated=document.querySelector('#integrated-book-img'),pg=integrated?Number(integrated.alt.match(/\d+/)?.[0])||120:inNote?notePage:BOOK_DATA[bookIndex].page;const ink=window.inkState?.export()?.book?.[BOOK_DATA.findIndex(x=>x.page===pg)]||[];return {page:pg,context:inNote?'view':'summary',lines:inNote?noteTasks[lessonNote].lines.filter(x=>revealed[x[0]]):[],showBook:!inNote&&bookShown,showSummary:!inNote&&!integrated&&summaryShown,summaryText:integrated&&!document.querySelector('.integrated-summary-body')?.hidden?(document.querySelector('#integrated-summary-text')?.textContent||''):'',ink:(integrated?Array.from(document.querySelectorAll('.summary-ink path'),p=>({type:'highlight',color:'#f8d51a',size:30,points:(p.getAttribute('d')||'').match(/-?\d+(?:\.\d+)?/g)?.reduce((a,v,i,arr)=>i%2?a:[...a,[Number(v)*1.2,Number(arr[i+1])*1.504]],[])||[]})):ink).slice(-100).map(a=>({...a,points:a.points.filter((_,i)=>i===0||i===a.points.length-1||i%Math.max(1,Math.ceil(a.points.length/250))===0)})),live:true};}
- const collabPanel=document.createElement('div');collabPanel.id='collab-panel';collabPanel.innerHTML=`<h4>共學與作品交流</h4><div class="device-mode" role="group" aria-label="學生平板使用方式"><button type="button" data-device="all" aria-pressed="true">每人一台</button><button type="button" data-device="leader" aria-pressed="false">每組一台</button></div><p class="sub">每組一台時，只有組長顯示共同課程，其餘組員黑屏。生活例子、個人書信及作品交流仍每人一台。</p><div class="chips"><button type="button" data-cmd="book">同步課本</button><button type="button" data-cmd="group">發布本階段小組討論</button><button type="button" data-cmd="groupGallery">小組作品交流</button><button type="button" data-cmd="classGallery">全班作品交流</button></div><details open><summary>學生分組</summary><label>組數 <input type="number" min="1" max="24" value="6" id="collab-count"></label><p class="sub">學生輸入座號、自行選組；各組最後首次登記者自動成為組長，重新整理不改變登記順序。老師可調整組別。</p><div id="collab-members"></div></details><details><summary>小組成果</summary><div id="collab-results"></div></details><details><summary>書信作品與欣賞投票</summary><div id="collab-letters"></div><div id="collab-show"></div></details>`;
- function renderMembers(){if(isStudent)return;const el=collabPanel.querySelector('#collab-members');el.innerHTML=Object.entries(requests).sort((a,b)=>Number(a[1].seat)-Number(b[1].seat)).map(([id,v])=>`<div class="collab-member"><span>${htmlEsc(v.seat)} 號 ${members[id]?.leader?'<b class="leader-tag">組長</b>':''}</span><select data-member="${htmlEsc(id)}" aria-label="${htmlEsc(v.seat)} 號組別"><option value="0" disabled ${!members[id]?'selected':''}>待確認</option>${Array.from({length:Math.max(groupCount,members[id]?.group||0)},(_,i)=>`<option value="${i+1}" ${Number(members[id]?.group)===i+1?'selected':''}>第 ${i+1} 組</option>`).join('')}</select></div>`).join('')||'<p>等待學生加入</p>';}
+ const collabPanel=document.createElement('div');collabPanel.id='collab-panel';collabPanel.innerHTML=`<h4>共學與作品交流</h4><div class="device-mode" role="group" aria-label="學生平板使用方式"><button type="button" data-device="all" aria-pressed="true">每人一台</button><button type="button" data-device="leader" aria-pressed="false">每組一台</button></div><p class="sub">每組一台時，只有組長顯示共同課程，其餘組員黑屏。生活例子、個人書信及作品交流仍每人一台。</p><div class="chips"><button type="button" data-cmd="book">同步課本</button><button type="button" data-cmd="group">發布本階段小組討論</button><button type="button" data-cmd="groupGallery">小組作品交流</button><button type="button" data-cmd="classGallery">全班作品交流</button></div><details open><summary>學生分組</summary><label>組數 <input type="number" min="1" max="24" value="6" id="collab-count"></label><p class="sub">學生輸入座號、自行選組；各組最後首次登記者自動成為組長。每人隨機分兩題，剩餘題目由組長記錄，共同題由第一位記錄。老師可調整組別。</p><div id="collab-members"></div></details><details><summary>小組成果</summary><div id="collab-results"></div></details><details><summary>書信作品與欣賞投票</summary><div id="collab-letters"></div><div id="collab-show"></div></details>`;
+ function jobLabel(m){
+  if(!m?.jobs)return '';
+  const j=JSON.parse(m.jobs);return '<small>　題 '+j.mine.map(n=>n+1).join('、')+(m.leader&&j.extra.length?' ＋ 共答 '+j.extra.map(n=>n+1).join('、'):'')+'</small>';
+ }
+ function renderMembers(){if(isStudent)return;const el=collabPanel.querySelector('#collab-members');el.innerHTML=Object.entries(requests).sort((a,b)=>Number(a[1].seat)-Number(b[1].seat)).map(([id,v])=>`<div class="collab-member"><span>${htmlEsc(v.seat)} 號 ${members[id]?.leader?'<b class="leader-tag">組長</b>':''}${jobLabel(members[id])}</span><select data-member="${htmlEsc(id)}" aria-label="${htmlEsc(v.seat)} 號組別"><option value="0" disabled ${!members[id]?'selected':''}>待確認</option>${Array.from({length:Math.max(groupCount,members[id]?.group||0)},(_,i)=>`<option value="${i+1}" ${Number(members[id]?.group)===i+1?'selected':''}>第 ${i+1} 組</option>`).join('')}</select></div>`).join('')||'<p>等待學生加入</p>';}
  let assignQueue=Promise.resolve(),demoJoinOrder=0;
- function computedMembers(base,req){const out={};for(const [id,v] of Object.entries(req)){if(!safeSeat(v.seat)||!groupNo(v.group)||!Number.isFinite(v.joinedAt))continue;const g=groupNo(base[id]?.group)||groupNo(v.group);if(g>groupCount)continue;out[id]={seat:v.seat,group:String(g),leader:false,...(base[id]?.receipt?{receipt:base[id].receipt}:{})};}const latest={};for(const [id,v] of Object.entries(out)){const prior=latest[v.group];if(!prior||req[id].joinedAt>req[prior].joinedAt||(req[id].joinedAt===req[prior].joinedAt&&id>prior))latest[v.group]=id;}for(const id of Object.values(latest))out[id].leader=true;return out;}
+ const decks=new Map();
+ function deal(out,req){
+  for(const g of new Set(Object.values(out).map(m=>m.group))){
+   const ids=Object.keys(out).filter(id=>out[id].group===g).sort((a,b)=>req[a].joinedAt-req[b].joinedAt||a.localeCompare(b));
+   const key=room+'|'+g;
+   if(!decks.has(key)){
+    const deck=DEFAULT_EVENTS.map((_,i)=>i);
+    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+    decks.set(key,deck);
+   }
+   const deck=decks.get(key),owners=deck.map(()=>[]),leader=ids.find(id=>out[id].leader);
+   ids.forEach((id,i)=>{
+    for(const n of [2*i,2*i+1])owners[deck[n%deck.length]].push(out[id].seat);
+   });
+   const extra=deck.slice(2*ids.length);
+   for(const n of extra)owners[n].push(out[leader].seat);
+   ids.forEach((id,i)=>out[id].jobs=JSON.stringify({mine:[deck[2*i%deck.length],deck[(2*i+1)%deck.length]],extra,owners}));
+  }
+  return out;
+ }
+ function computedMembers(base,req){const out={};for(const [id,v] of Object.entries(req)){if(!safeSeat(v.seat)||!groupNo(v.group)||!Number.isFinite(v.joinedAt))continue;const g=groupNo(base[id]?.group)||groupNo(v.group);if(g>groupCount)continue;out[id]={seat:v.seat,group:String(g),leader:false,...(base[id]?.receipt?{receipt:base[id].receipt}:{})};}const latest={};for(const [id,v] of Object.entries(out)){const prior=latest[v.group];if(!prior||req[id].joinedAt>req[prior].joinedAt||(req[id].joinedAt===req[prior].joinedAt&&id>prior))latest[v.group]=id;}for(const id of Object.values(latest))out[id].leader=true;return deal(out,req);}
  function assignMembers(change=null){const session=room;const run=async()=>{if(roomReady&&backend&&room===session){const snapshot=(await backend.db.get(dbRef('members'))).val()||{};if(change&&requests[change.id])snapshot[change.id]={...snapshot[change.id],group:String(change.group)};const next=computedMembers(snapshot,requests);if(JSON.stringify(next)!==JSON.stringify(snapshot)||change){await backend.db.set(dbRef('members'),next);}members=next;}else if(!roomReady&&!session){const base={...members};if(change&&requests[change.id])base[change.id]={...base[change.id],group:String(change.group)};members=computedMembers(base,requests);sendDemo({type:'membership',members});}renderMembers();};assignQueue=assignQueue.catch(()=>{}).then(run).catch(()=>showToast('分組更新未確認，請檢查連線'));return assignQueue;}
  function refreshDeviceUI(){collabPanel.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.device==='leader')===oneDevice)));}
  let trailResultsDialog=null;
@@ -4541,12 +4693,15 @@ const CLASS_FIREBASE_CONFIG = {
   sendState('group',{key,step,focus:id},false,localMode.mode==='group'&&localMode.data.key===key).then(ok=>{if(ok!==false)showToast((roomReady?'已同步':'預覽')+'第 '+(id+1)+' 題');});return;
  }
  if(e.target.closest('[data-review-next]')){document.querySelector('#course-nav [data-course=next]').click();return;}if(e.target.closest('[data-pair-review]')){classPairs();return;}const b=e.target.closest('[data-trail-results],[data-trail-publish]');if(!b)return;if(b.hasAttribute('data-trail-publish')){dispatchWork('group',phaseData());return;}const [i,k]=b.dataset.trailResults.split(':');if(!DEFAULT_EVENTS[Number(i)]||!['s','f'].includes(k))return;const d=document.createElement('dialog');d.className='class-tool-dialog trail-results-dialog';d.dataset.event=b.dataset.trailResults;d.innerHTML=`<div class="trail-results-head"><h2>${htmlEsc(DEFAULT_EVENTS[i].t)}｜各組答案</h2><button type="button" data-close-results>關閉</button></div><details class="compare-groups"><summary>選組對讀</summary>${['第一組回應','第二組回應'].map(label=>`<label>${label} <select data-compare-group><option value="">未指定</option>${Array.from({length:groupCount},(_,i)=>`<option value="${i+1}">第 ${i+1} 組</option>`).join('')}</select></label>`).join('')}</details><div data-trail-result-list></div>`;document.body.append(d);trailResultsDialog=d;d.addEventListener("change",refreshTrailResults);d.querySelector('[data-close-results]').onclick=()=>closeLessonDialog(d);d.addEventListener('click',ev=>{if(ev.target===d)closeLessonDialog(d)});d.addEventListener('close',()=>{if(trailResultsDialog===d)trailResultsDialog=null;d.remove()},{once:true});openLessonDialog(d);refreshTrailResults();});}
- function renderGroupResults(){if(isStudent)return;paintGroups();if(roomReady)renderSubmissions();refreshTrailResults();document.querySelector('dialog.class-pairs[open]')?.onchange?.();collabPanel.querySelector('#collab-results').innerHTML=Object.entries(groupData).map(([g,tasks])=>`<details><summary>第 ${htmlEsc(g)} 組</summary>${Object.entries(tasks||{}).map(([k,v])=>k==='life'?'<h4>生活例子</h4>'+lifeCard(v.finding):`<h4>${k==='puzzle'?'共同排序':htmlEsc(noteTasks[Number(k.slice(-1))]?.name||k)}</h4>${Object.entries(v||{}).map(([f,x])=>`<p>${htmlEsc(({son:'敘里奧',father:'父親',sonEvidence:'敘里奧證據',fatherEvidence:'父親證據',finding:'共同發現',order:'排序'})[f]||(/^[ae][0-8][sf]$/.test(f)?DEFAULT_EVENTS[Number(f[1])].t+'・'+(f.startsWith('a')?'小組回答':'情緒'):f))}：${htmlEsc(/^e[0-8][sf]$/.test(f)?(emotionOptions(f.endsWith('s')?'syrio':'father').find(o=>o.id===x)?.label||x):x)}</p>`).join('')}`).join('')}</details>`).join('')||'<p>尚無共同作答</p>';}
+ function renderGroupResults(){if(isStudent)return;paintGroups();if(roomReady)renderSubmissions();refreshTrailResults();document.querySelector('dialog.class-pairs[open]')?.onchange?.();collabPanel.querySelector('#collab-results').innerHTML=Object.entries(groupData).map(([g,tasks])=>`<details><summary>第 ${htmlEsc(g)} 組</summary>${Object.entries(tasks||{}).filter(([k])=>k!=='_status').map(([k,v])=>k==='life'?'<h4>生活例子</h4>'+lifeCard(v.finding):`<h4>${k==='puzzle'?'共同排序':htmlEsc(noteTasks[Number(k.slice(-1))]?.name||k)}</h4>${Object.entries(v||{}).map(([f,x])=>`<p>${htmlEsc(({son:'敘里奧',father:'父親',sonEvidence:'敘里奧證據',fatherEvidence:'父親證據',finding:'共同發現',order:'排序'})[f]||(/^[ae][0-8][sf]$/.test(f)?DEFAULT_EVENTS[Number(f[1])].t+'・'+(f.startsWith('a')?'小組回答':'情緒'):f))}：${htmlEsc(/^e[0-8][sf]$/.test(f)?(emotionOptions(f.endsWith('s')?'syrio':'father').find(o=>o.id===x)?.label||x):x)}</p>`).join('')}`).join('')}</details>`).join('')||'<p>尚無共同作答</p>';}
  function renderLetters(){if(isStudent)return;const all=Object.entries(sharedLetters).flatMap(([g,items])=>Object.entries(items||{}).map(([id,v])=>({g,id,v})));const el=collabPanel.querySelector('#collab-letters');el.innerHTML=all.map(({g,id,v})=>`<div class="collab-letter-row"><span>第 ${htmlEsc(g)} 組・${htmlEsc(v.seat)} 號</span><button type="button" data-share-work="${htmlEsc(id)}" data-g="${htmlEsc(g)}">${gallery[id]?'收回展示':'加入全班展示'}</button><button type="button" data-show-work="${htmlEsc(id)}" data-g="${htmlEsc(g)}">展示</button><small>${Object.values(votes).filter(x=>x===id).length} 票</small></div>`).join('')||'<p>尚無同意分享的書信</p>';}
  if(!isStudent){panel.append(collabPanel);const syncBtn=document.createElement('button');syncBtn.type='button';syncBtn.textContent='同步課本';syncBtn.title='學生平板同步顯示課本重點';syncBtn.onclick=()=>{bookSignature='';sendState('notes',liveBookData());};quick.prepend(syncBtn);collabPanel.querySelector('#collab-count').onchange=async e=>{const n=Math.max(1,Math.min(24,Math.round(Number(e.target.value)||6))),floor=Math.max(1,...Object.values(members).map(v=>Number(v.group)),...Object.values(requests).map(v=>Number(v.group)));if(n<floor){e.target.value=groupCount;showToast('已有學生登記該組，無法減少組數');return;}try{if(roomReady&&backend)await backend.db.set(dbRef('groupCount'),n);groupCount=n;e.target.value=n;renderMembers();paintGroups();if(roomReady){const link=$('#class-qr a');if(link){const u=new URL(link.href);u.searchParams.set('groups',String(n));link.href=u.href;$('#class-qr .class-qr-img')?.remove();try{$('#class-qr').prepend(lessonQR(u.href));}catch{}$('#copy-class-url').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);showToast('已複製學生網址');}catch{prompt('複製學生網址',u.href);}};}}if(!roomReady)sendDemo({type:'groupCount',count:n});}catch{e.target.value=groupCount;showToast('組數更新未確認');}};collabPanel.onchange=async e=>{const id=e.target.dataset.member,g=groupNo(e.target.value);if(!id||!requests[id]||!g||g>groupCount)return;await assignMembers({id,group:g});};collabPanel.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.device){oneDevice=b.dataset.device==='leader';refreshDeviceUI();if(['notes','group','puzzle'].includes(localMode.mode))await sendState(localMode.mode,localMode.data,true,true);return;}const cmd=b.dataset.cmd;if(cmd==='book'){bookSignature='';sendState('notes',liveBookData());}if(cmd==='group'){if(cur===3)sendState('group',phaseData());else showToast('請先開啟第二關的討論題目');}if(cmd==='groupGallery'||cmd==='classGallery')sendState('gallery',{scope:cmd==='classGallery'?'class':'group'});if(b.dataset.shareWork){const id=b.dataset.shareWork,v=sharedLetters[b.dataset.g]?.[id];if(!v)return;try{if(backend&&roomReady){if(gallery[id])await backend.db.remove(dbRef('gallery/'+id));else await backend.db.set(dbRef('gallery/'+id),v);}else{if(gallery[id])delete gallery[id];else gallery[id]=v;sendDemo({type:'gallery',gallery});renderLetters();}}catch{showToast('作品展示更新未確認');}}if(b.dataset.showWork){const v=sharedLetters[b.dataset.g]?.[b.dataset.showWork];if(v){const d=document.createElement('dialog');d.className='class-tool-dialog';d.innerHTML=sharedLetterHtml(v)+'<button type="button">關閉</button>';document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();paintShared(d,v);}}};renderMembers();renderGroupResults();renderLetters();
  setInterval(async()=>{if(localMode.mode!=='notes'||!localMode.data?.live||bookTickBusy)return;const d=liveBookData(),sig=JSON.stringify(d);if(sig===bookSignature)return;bookSignature=sig;bookTickBusy=true;try{await sendState('notes',d,true,true);}finally{bookTickBusy=false;}},350);}
- function teacherCollabStart(){requests={};members={};groupData={};sharedLetters={};gallery={};votes={};for(const [path,apply] of [['requests',v=>{requests=v;assignMembers()}],['members',v=>{members=v;renderMembers()}],['groups',v=>{groupData=v;renderGroupResults()}],['letters',v=>{sharedLetters=v;renderLetters()}],['gallery',v=>{gallery=v;renderLetters()}],['votes',v=>{votes=v;renderLetters()}]])cloudStops.push(backend.db.onValue(dbRef(path),s=>apply(s.val()||{})));}
- function handleCollab(v){if(!v)return false;if(!isStudent&&!roomReady){if(v.type==='join'&&cleanId(v.id)&&safeSeat(v.seat)&&groupNo(v.group)&&groupNo(v.group)<=groupCount){if(!requests[v.id])requests[v.id]={seat:v.seat,group:String(v.group),joinedAt:++demoJoinOrder};assignMembers().then(()=>{sendDemo({type:'membership',members});sendDemo({type:'snapshot',groups:groupData,letters:sharedLetters,gallery});});}else if(v.type==='edit'&&members[v.id]){const g=groupNo(members[v.id].group);if(localMode.mode==='group'&&(!localMode.data?.oneDevice||members[v.id].leader===true)&&v.key===groupTaskKey()&&/^(son|father|sonEvidence|fatherEvidence|finding|order|[ae][0-8][sf])$/.test(v.field)){if(v.key!=='life'||!groupData[g]?.life?.finding)((groupData[g]??={})[v.key]??={})[v.field]=v.value;sendDemo({type:'group',group:g,data:groupData[g]});renderGroupResults();}}else if(v.type==='letter'&&members[v.id]){const g=groupNo(members[v.id].group);(sharedLetters[g]??={})[v.id]=v.data;sendDemo({type:'letters',group:g,data:sharedLetters[g]});renderLetters();}else if(v.type==='vote'&&members[v.id]&&gallery[v.work]){votes[v.id]=v.work;renderLetters();}}else if(isStudent&&!room){if(v.type==='membership'){const m=v.members?.[studentId];setGroup(m?.group,m?.leader);}if(v.type==='groupCount')groupCount=Number(v.count)||6;if(v.type==='groupCount'&&!joined){const sel=document.getElementById('join-group');if(sel){const old=sel.value;sel.innerHTML=groupOptions(v.count);if(Number(old)<=v.count)sel.value=old;}}if(v.type==='snapshot'){groupData=v.groups?.[myGroup]||{};sharedLetters=v.letters?.[myGroup]||{};gallery=v.gallery||{};refreshGroup();refreshGallery();}if(v.type==='group'&&v.group===myGroup){groupData=v.data;refreshGroup();}if(v.type==='letters'&&v.group===myGroup){sharedLetters=v.data;refreshGallery();}if(v.type==='gallery'){gallery=v.gallery;refreshGallery();}}return true;}
+ function teacherCollabStart(){marking.clear();decks.clear();requests={};members={};groupData={};sharedLetters={};gallery={};votes={};for(const [path,apply] of [['requests',v=>{requests=v;assignMembers()}],['members',v=>{members=v;markSentGroups();renderMembers()}],['groups',v=>{groupData=v;renderGroupResults()}],['letters',v=>{sharedLetters=v;renderLetters()}],['gallery',v=>{gallery=v;renderLetters()}],['votes',v=>{votes=v;renderLetters()}]])cloudStops.push(backend.db.onValue(dbRef(path),s=>apply(s.val()||{})));}
+ function handleCollab(v){if(!v)return false;if(!isStudent&&!roomReady){if(v.type==='join'&&cleanId(v.id)&&safeSeat(v.seat)&&groupNo(v.group)&&groupNo(v.group)<=groupCount){if(!requests[v.id])requests[v.id]={seat:v.seat,group:String(v.group),joinedAt:++demoJoinOrder};assignMembers().then(()=>{sendDemo({type:'membership',members});sendDemo({type:'snapshot',groups:groupData,letters:sharedLetters,gallery});});}else if(v.type==='submitted'&&members[v.id]&&localMode.mode==='group'&&v.task===localMode.taskId){
+  const g=groupNo(members[v.id].group);((groupData[g]??={})._status??={})[v.task]='sent';
+  sendDemo({type:'group',group:g,data:groupData[g]});renderGroupResults();
+ }else if(v.type==='edit'&&members[v.id]){const g=groupNo(members[v.id].group);if(localMode.mode==='group'&&(!localMode.data?.oneDevice||members[v.id].leader===true)&&v.key===groupTaskKey()&&/^(son|father|sonEvidence|fatherEvidence|finding|order|[ae][0-8][sf])$/.test(v.field)){if(v.key!=='life'||!groupData[g]?.life?.finding)((groupData[g]??={})[v.key]??={})[v.field]=v.value;sendDemo({type:'group',group:g,data:groupData[g]});renderGroupResults();}}else if(v.type==='letter'&&members[v.id]){const g=groupNo(members[v.id].group);(sharedLetters[g]??={})[v.id]=v.data;sendDemo({type:'letters',group:g,data:sharedLetters[g]});renderLetters();}else if(v.type==='vote'&&members[v.id]&&gallery[v.work]){votes[v.id]=v.work;renderLetters();}}else if(isStudent&&!room){if(v.type==='membership'){updateMember(v.members?.[studentId]);}if(v.type==='groupCount')groupCount=Number(v.count)||6;if(v.type==='groupCount'&&!joined){const sel=document.getElementById('join-group');if(sel){const old=sel.value;sel.innerHTML=groupOptions(v.count);if(Number(old)<=v.count)sel.value=old;}}if(v.type==='snapshot'){groupSnapshot(v.groups?.[myGroup]);sharedLetters=v.letters?.[myGroup]||{};gallery=v.gallery||{};refreshGroup();refreshGallery();}if(v.type==='group'&&v.group===myGroup){groupSnapshot(v.data);}if(v.type==='letters'&&v.group===myGroup){sharedLetters=v.data;refreshGallery();}if(v.type==='gallery'){gallery=v.gallery;refreshGallery();}}return true;}
 
  if(!isStudent){
   document.body.append(alerts);const courseNav=document.getElementById('course-nav');if(courseNav){
@@ -4571,12 +4726,12 @@ const CLASS_FIREBASE_CONFIG = {
   lastKey=`${cur}:${cur===3?lessonNote:''}:${cur===5?finalShown:''}`;document.addEventListener('sync-ending',()=>sendState('ending'));hooks.afterGo.push(autoFocus);new MutationObserver(autoFocus).observe(noteRoot,{childList:true});new MutationObserver(autoFocus).observe(letterRoot,{childList:true});
   $('#class-start').onclick=async()=>{if(!configured){classroomStatus.textContent='尚未設定 Firebase。可使用「學生端預覽」測試黑屏及任務切換。';return;}if(creatingRoom||roomReady)return;
  if(location.protocol==='file:'){classroomStatus.textContent='目前開啟的是本機檔案。請先上傳至 GitHub Pages，從網站登入。單機可使用學生端預覽。';return;}
- classroomStatus.textContent='正在連接 Firebase，請允許 Google 登入視窗…';creatingRoom=true;$('#class-start').disabled=true;try{backend=await sdk();await backend.auth.setPersistence(backend.a,backend.auth.browserSessionPersistence);await backend.a.authStateReady();if(!backend.a.currentUser){const provider=new backend.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await backend.auth.signInWithPopup(backend.a,provider);}if(!backend.a.currentUser)throw Error('請先登入教師帳號');classroomStatus.textContent='正在確認教師權限…';const bytes=new Uint8Array(12);crypto.getRandomValues(bytes);room=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');const base=`classes/${room}`;revision=Math.max(Date.now(),revision+1);localMode={mode:'wait',data:{},rev:revision,taskId:''};await backend.db.set(backend.db.ref(backend.d,base),{owner:backend.a.currentUser.uid,active:true,state:localMode,monitor:0,groupCount,created:backend.db.serverTimestamp()});setup.hidden=true;setup.replaceChildren();roomReady=true;teacherConnected=true;previousTask=null;answerCache={};teacherCollabStart();monitorUI(0);updateQuick();const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('role','student');u.searchParams.set('room',room);u.searchParams.set('groups',String(groupCount));const block=`<p>學生加入網址</p><a target="_blank" rel="noopener" href="${htmlEsc(u.href)}">開啟學生端</a><button type="button" id="copy-class-url">複製網址</button>`;$('#class-qr').innerHTML=block;try{$('#class-qr').prepend(lessonQR(u.href));}catch(e){console.warn('QR Code 生成失敗',e);}$('#prep-qr').textContent='課堂已建立，請從課堂控制複製學生網址。';$('#copy-class-url').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);showToast('已複製學生網址');}catch{prompt('複製學生網址',u.href);}};classroomStatus.textContent='Firebase 課堂已建立｜學生預設黑屏';$('#class-end').hidden=false;if(cur===5&&finalShown)await sendState('ending');
+ classroomStatus.textContent='正在連接 Firebase，請允許 Google 登入視窗…';creatingRoom=true;driveSteps();$('#class-start').disabled=true;try{backend=await sdk();await backend.auth.setPersistence(backend.a,backend.auth.browserSessionPersistence);await backend.a.authStateReady();if(!backend.a.currentUser){const provider=new backend.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await backend.auth.signInWithPopup(backend.a,provider);}if(!backend.a.currentUser)throw Error('請先登入教師帳號');classroomStatus.textContent='正在確認教師權限…';const bytes=new Uint8Array(12);crypto.getRandomValues(bytes);room=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');const base=`classes/${room}`;revision=Math.max(Date.now(),revision+1);localMode={mode:'wait',data:{},rev:revision,taskId:''};await backend.db.set(backend.db.ref(backend.d,base),{owner:backend.a.currentUser.uid,active:true,state:localMode,monitor:0,groupCount,created:backend.db.serverTimestamp()});setup.hidden=true;setup.replaceChildren();roomReady=true;teacherConnected=true;previousTask=null;answerCache={};teacherCollabStart();monitorUI(0);updateQuick();const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('role','student');u.searchParams.set('room',room);u.searchParams.set('groups',String(groupCount));const block=`<p>學生加入網址</p><a target="_blank" rel="noopener" href="${htmlEsc(u.href)}">開啟學生端</a><button type="button" id="copy-class-url">複製網址</button>`;$('#class-qr').innerHTML=block;try{$('#class-qr').prepend(lessonQR(u.href));}catch(e){console.warn('QR Code 生成失敗',e);}$('#prep-qr').textContent='課堂已建立，請從課堂控制複製學生網址。';$('#copy-class-url').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);showToast('已複製學生網址');}catch{prompt('複製學生網址',u.href);}};classroomStatus.textContent='Firebase 課堂已建立｜學生預設黑屏';$('#class-end').hidden=false;if(cur===5&&finalShown)await sendState('ending');
    cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,'.info/connected'),s=>{teacherConnected=s.val()===true;if(!teacherConnected)classroomStatus.textContent='教師連線中斷，學生狀態暫不判定';}));
    cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,base+'/presence'),s=>{if(!monitorEpoch)return;const rows=s.val()||{};for(const [id,connections] of Object.entries(rows)){const arr=Object.values(connections||{}).filter(v=>v&&v.epoch===monitorEpoch&&safeSeat(v.seat));if(!arr.length)continue;const live=arr.filter(v=>v.online);const visibleLive=live.filter(v=>v.visible);const chosen=(visibleLive.length?visibleLive:live.length?live:arr).sort((a,b)=>(b.seen||0)-(a.seen||0))[0];ingest(id,chosen);}scan();}));
-   cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,base+'/answers'),s=>{answerCache=s.val()||{};renderSubmissions();refreshDrive();}));
-  }catch(e){roomReady=false;room='';if(/permission.denied/i.test((e.code||'')+' '+e.message)&&backend?.a.currentUser){classroomStatus.textContent='已登入，尚未取得教師權限。首次使用請依下方步驟設定。';showSetup(backend.a.currentUser);}else classroomStatus.textContent=({'auth/unauthorized-domain':'請在 Firebase → Authentication → 設定 → 已授權網域加入 '+location.hostname,'auth/popup-blocked':'請允許此網站顯示彈出式視窗，再按建立課堂。','auth/popup-closed-by-user':'登入已取消，可重新建立課堂。'})[e.code]||'建立失敗：'+(e.message||'請檢查網路與 Firebase 設定');}finally{creatingRoom=false;$('#class-start').disabled=roomReady;}};
-  $('#class-end').onclick=async()=>{if(driveBusy){showToast('正在儲存書信，請稍後再結束課堂');return;}if(!roomReady||!confirm('結束本次課堂？學生畫面將回到黑屏。'))return;try{await sendState('wait',{},true);await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),{active:false,monitor:0,presence:null});monitorUI(0);roomReady=false;driveActive=false;driveToken='';driveCount=0;driveJobs.clear();letterTasks.clear();driveBox.querySelector('[data-progress]').textContent='尚未連接';cloudStops.splice(0).forEach(stop=>stop());teacherConnected=true;room='';previousTask=null;answerCache={};localMode={mode:'wait',data:{},rev:revision};presence.clear();alerted.clear();scan();updateQuick();classroomStatus.textContent='課堂已結束；請至 Firebase 控制台清除不需要的課堂資料。';$('#class-end').hidden=true;$('#class-start').disabled=false;$('#class-qr').replaceChildren();$('#class-results').replaceChildren();$('#prep-qr').replaceChildren();}catch{showToast('結束課堂未確認，請檢查連線');}};
+   cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,base+'/answers'),s=>{answerCache=s.val()||{};markSentGroups();renderSubmissions();refreshDrive();}));
+  }catch(e){roomReady=false;room='';if(/permission.denied/i.test((e.code||'')+' '+e.message)&&backend?.a.currentUser){classroomStatus.textContent='已登入，尚未取得教師權限。首次使用請依下方步驟設定。';showSetup(backend.a.currentUser);}else classroomStatus.textContent=({'auth/unauthorized-domain':'請在 Firebase → Authentication → 設定 → 已授權網域加入 '+location.hostname,'auth/popup-blocked':'請允許此網站顯示彈出式視窗，再按建立課堂。','auth/popup-closed-by-user':'登入已取消，可重新建立課堂。'})[e.code]||'建立失敗：'+(e.message||'請檢查網路與 Firebase 設定');}finally{creatingRoom=false;$('#class-start').disabled=roomReady;driveSteps();if(!roomReady)driveBox.querySelector('[data-progress]').textContent=classroomStatus.textContent;}};
+  $('#class-end').onclick=async()=>{if(driveBusy){showToast('正在儲存書信，請稍後再結束課堂');return;}if(!roomReady||!confirm('結束本次課堂？學生畫面將回到黑屏。'))return;try{await sendState('wait',{},true);await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),{active:false,monitor:0,presence:null});monitorUI(0);roomReady=false;driveActive=false;driveToken='';driveCount=0;driveJobs.clear();letterTasks.clear();driveSteps();cloudStops.splice(0).forEach(stop=>stop());teacherConnected=true;room='';previousTask=null;answerCache={};localMode={mode:'wait',data:{},rev:revision};presence.clear();alerted.clear();scan();updateQuick();classroomStatus.textContent='課堂已結束；請至 Firebase 控制台清除不需要的課堂資料。';$('#class-end').hidden=true;$('#class-start').disabled=false;$('#class-qr').replaceChildren();$('#class-results').replaceChildren();$('#prep-qr').replaceChildren();}catch{showToast('結束課堂未確認，請檢查連線');}};
   if(bc){const prev=bc.onmessage;bc.onmessage=e=>{if(e.data?.collab&&handleCollab(e.data.collab))return;if(e.data?.presence&&(!roomReady)){const p=e.data.presence;ingest('demo-'+p.id,p);return;}if(e.data?.requestState&&!roomReady){bc.postMessage({monitorEpoch});sendDemo({type:'groupCount',count:groupCount});}prev?.(e);};}scanTimer=setInterval(scan,1000);updateQuick();scan();
  }else{
   if(room){pollTimer?.();pollTimer=null;if(!/^[a-f0-9]{24}$/.test(room)){studentView.textContent='課堂連結無效，請重新掃描老師的 QR Code。';return;}}
