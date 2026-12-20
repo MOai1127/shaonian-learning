@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><!-- 教材維護偏好：供 Claude 與其他工具編修。使用 UTF-8、標準 HTML/CSS/JavaScript，保留單檔與離線操作，兼顧觸控、鍵盤及窄螢幕。 --><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>少年筆耕：故事偵探任務｜V4.1.10.0</title>
+<title>少年筆耕：故事偵探任務｜V4.1.10.1</title>
 <style>
 :root{--bg:#F6EEDC;--pp:#FFF9EB;--ink:#3B2616;--mu:#7A6248;--ac:#B9792B;--ab:#23304A;--ln:#D9C6A2;--ls:#F3DFB6;--ok:#4F7A4A;--okb:#E3EED8;--bad:#A8412E;--badb:#F5DDD5;--glow:#FFD27A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171C2B;--pp:#232C42;--ink:#F2E6CF;--mu:#B9A988;--ac:#E0A44E;--ab:#9DB4E0;--ln:#3A4764;--ls:#3B3220;--ok:#8DC48A;--okb:#1F3524;--bad:#EE9A86;--badb:#412620;--glow:#E0A44E;color-scheme:dark}}
@@ -4279,7 +4279,17 @@ const CLASS_FIREBASE_CONFIG = {
   }
   out.textContent='老師已收到，雲端儲存尚未確認。請下載備份。';
  };
+ function pickerKey(){
+  const input=driveBox.querySelector('[data-picker-key]'),key=input.value.trim();
+  if(!/^AIza[0-9A-Za-z_-]{35}$/.test(key)||key===CLASS_FIREBASE_CONFIG.apiKey){
+   driveBox.querySelector('[data-picker-settings]').open=true;
+   input.focus();
+   throw Error('請在「資料夾選擇器設定」填入專用的 Google Picker API 金鑰，再按連接。請保留原本的 Firebase 金鑰。');
+  }
+  return key;
+ }
  async function pickFolder(token){
+  const developerKey=pickerKey();
   if(!window.gapi)await new Promise((resolve,reject)=>{
    const script=document.createElement('script');script.src='https://apis.google.com/js/api.js';
    script.onload=resolve;script.onerror=()=>reject(Error('無法載入 Google Picker'));document.head.append(script);
@@ -4287,9 +4297,12 @@ const CLASS_FIREBASE_CONFIG = {
   await new Promise((resolve,reject)=>gapi.load('picker',{callback:resolve,onerror:()=>reject(Error('請啟用 Google Picker API')),timeout:15000,ontimeout:()=>reject(Error('選擇器逾時'))}));
   await new Promise((resolve,reject)=>{
    const view=new google.picker.DocsView(google.picker.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder');
-   const picker=new google.picker.PickerBuilder().setAppId(CLASS_FIREBASE_CONFIG.messagingSenderId).setDeveloperKey(CLASS_FIREBASE_CONFIG.apiKey).setOAuthToken(token).setTitle('選取指定的少年筆耕收件資料夾').addView(view).setCallback(r=>{
-    if(r.action==='picked'){if(r.docs?.[0]?.id===folderID)resolve();else reject(Error('所選資料夾與指定位置不同，未連接。'));}
-    else if(r.action==='cancel')reject(Error('已取消選取'));
+   let picker,done=false;
+   const finish=err=>{if(done)return;done=true;clearTimeout(timer);picker?.dispose?.();err?reject(err):resolve();};
+   const timer=setTimeout(()=>finish(Error('選擇器逾時。若顯示金鑰無效，請檢查下方兩個網站限制與 Picker API。')),120000);
+   picker=new google.picker.PickerBuilder().setAppId(CLASS_FIREBASE_CONFIG.messagingSenderId).setDeveloperKey(developerKey).setOAuthToken(token).setTitle('選取指定的少年筆耕收件資料夾').addView(view).setCallback(r=>{
+    if(r.action==='picked'){if(r.docs?.[0]?.id===folderID)finish();else finish(Error('所選資料夾與指定位置不同，未連接。'));}
+    else if(r.action==='cancel')finish(Error('已取消選取'));else if(r.action==='error')finish(Error('無法載入選擇器，請檢查 Picker 金鑰和兩個網站限制。'));
    }).build();picker.setVisible(true);
   });
  }
@@ -4326,6 +4339,15 @@ const CLASS_FIREBASE_CONFIG = {
    <p data-progress role="status"></p>
    <div class="chips"><button type="button" data-build>① 建立 Firebase 課堂</button><button type="button" data-connect disabled>② 連接 Google Drive</button></div>
    <p>請保持教師分頁開啟。信件含署名，請確認<a href="https://drive.google.com/drive/folders/${folderID}" target="_blank" rel="noopener">指定資料夾</a>只開放給授權者。</p>
+   <details data-picker-settings><summary>資料夾選擇器設定｜Google Picker 金鑰</summary>
+   <p>第一次選取指定資料夾時使用。若已能存取資料夾，可直接連接。</p>
+   <ol><li>在 shaonian-602 啟用 <a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/picker.googleapis.com?project=shaonian-602">Google Picker API</a> 和 <a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/drive.googleapis.com?project=shaonian-602">Google Drive API</a>。</li>
+   <li>到<a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/credentials?project=shaonian-602">憑證</a>建立專用 API 金鑰，保留原本的 Firebase 金鑰。</li>
+   <li>應用程式限制選「網站」，分別加入以下兩筆<br><code>https://moai1127.github.io/*</code><br><code>https://docs.google.com/*</code></li>
+   <li>API 限制選「限制金鑰」，勾選 Google Picker API 和 Google Drive API，儲存後貼到下方，再按「連接 Google Drive」。</li></ol>
+   <label>Picker 專用金鑰<input type="password" autocomplete="off" spellcheck="false" data-picker-key placeholder="AIza…" style="display:block;width:100%;box-sizing:border-box"></label>
+   <small>只保留在目前頁面，不寫入 Firebase。請勿貼上 OAuth 用戶端密碼。</small>
+   <button type="button" data-key-clear>清除欄位</button></details>
    <details class="drive-help"><summary>無法連接時，檢查 Google Cloud 設定</summary>
    <p>使用建立課堂的同一個 Google 帳號完成授權。若跳出資料夾選擇器，請選取上方指定的資料夾。</p>
    <p>專案 shaonian-602　確認已啟用雲端硬碟服務與資料夾選擇器。</p>
@@ -4334,6 +4356,7 @@ const CLASS_FIREBASE_CONFIG = {
    <p>若授權畫面遭拒，請確認學校帳號可用此應用程式。若應用程式為外部測試版，請檢查測試使用者。</p>
    <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/audience?project=shaonian-602">授權對象 ↗</a>
    <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/scopes?project=shaonian-602">資料存取權限（drive.file）↗</a></details>`;
+  driveBox.querySelector('[data-key-clear]').onclick=()=>{driveBox.querySelector('[data-picker-key]').value='';};
   driveBox.querySelector('[data-build]').onclick=()=>$('#class-start').click();
   driveSteps();
   panel.querySelector('#class-qr').before(driveBox);
@@ -4348,10 +4371,10 @@ const CLASS_FIREBASE_CONFIG = {
     if(!token)throw Error('尚未取得 Drive 授權');
     if(!await checkFolder(token)){info.textContent='請在 Google 選擇器選取指定資料夾';await pickFolder(token);if(!await checkFolder(token))throw Error('沒有指定資料夾權限');}
     if(!roomReady||session!==room)return;
-    driveToken=token;driveActive=true;info.dataset.ready='yes';info.textContent='已連接，請保持教師頁面開啟';btn.textContent='重新授權';
+    driveBox.querySelector('[data-picker-key]').value='';driveBox.querySelector('[data-picker-settings]').open=false;driveToken=token;driveActive=true;info.dataset.ready='yes';info.textContent='已連接，請保持教師頁面開啟';btn.textContent='重新授權';
     if(localMode.mode==='letter')await sendState('letter',{},true,true);
     flushDrive();
-   }catch(e){if(session!==room)return;info.dataset.ready='no';info.textContent=({'auth/popup-blocked':'請允許彈出視窗後再試。','auth/user-mismatch':'請選擇建立課堂時使用的 Google 帳號。','auth/popup-closed-by-user':'授權視窗已關閉，請再按連接。','auth/unauthorized-domain':'請確認 Firebase 已授權 '+location.hostname})[e.code]||e.message||'無法連接 Drive';driveBox.querySelector('.drive-help').open=true;}finally{if(session===room)btn.disabled=!roomReady;}
+   }catch(e){if(session!==room)return;info.dataset.ready='no';info.textContent=({'auth/popup-blocked':'請允許彈出視窗後再試。','auth/user-mismatch':'請選擇建立課堂時使用的 Google 帳號。','auth/popup-closed-by-user':'授權視窗已關閉，請再按連接。','auth/unauthorized-domain':'請確認 Firebase 已授權 '+location.hostname})[e.code]||e.message||'無法連接 Drive';driveBox.querySelector('[data-picker-settings]').open=true;driveBox.querySelector('.drive-help').open=true;}finally{if(session===room)btn.disabled=!roomReady;}
   };
  }
  async function flushDrive(){
@@ -4731,7 +4754,7 @@ const CLASS_FIREBASE_CONFIG = {
    cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,base+'/presence'),s=>{if(!monitorEpoch)return;const rows=s.val()||{};for(const [id,connections] of Object.entries(rows)){const arr=Object.values(connections||{}).filter(v=>v&&v.epoch===monitorEpoch&&safeSeat(v.seat));if(!arr.length)continue;const live=arr.filter(v=>v.online);const visibleLive=live.filter(v=>v.visible);const chosen=(visibleLive.length?visibleLive:live.length?live:arr).sort((a,b)=>(b.seen||0)-(a.seen||0))[0];ingest(id,chosen);}scan();}));
    cloudStops.push(backend.db.onValue(backend.db.ref(backend.d,base+'/answers'),s=>{answerCache=s.val()||{};markSentGroups();renderSubmissions();refreshDrive();}));
   }catch(e){roomReady=false;room='';if(/permission.denied/i.test((e.code||'')+' '+e.message)&&backend?.a.currentUser){classroomStatus.textContent='已登入，尚未取得教師權限。首次使用請依下方步驟設定。';showSetup(backend.a.currentUser);}else classroomStatus.textContent=({'auth/unauthorized-domain':'請在 Firebase → Authentication → 設定 → 已授權網域加入 '+location.hostname,'auth/popup-blocked':'請允許此網站顯示彈出式視窗，再按建立課堂。','auth/popup-closed-by-user':'登入已取消，可重新建立課堂。'})[e.code]||'建立失敗：'+(e.message||'請檢查網路與 Firebase 設定');}finally{creatingRoom=false;$('#class-start').disabled=roomReady;driveSteps();if(!roomReady)driveBox.querySelector('[data-progress]').textContent=classroomStatus.textContent;}};
-  $('#class-end').onclick=async()=>{if(driveBusy){showToast('正在儲存書信，請稍後再結束課堂');return;}if(!roomReady||!confirm('結束本次課堂？學生畫面將回到黑屏。'))return;try{await sendState('wait',{},true);await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),{active:false,monitor:0,presence:null});monitorUI(0);roomReady=false;driveActive=false;driveToken='';driveCount=0;driveJobs.clear();letterTasks.clear();driveSteps();cloudStops.splice(0).forEach(stop=>stop());teacherConnected=true;room='';previousTask=null;answerCache={};localMode={mode:'wait',data:{},rev:revision};presence.clear();alerted.clear();scan();updateQuick();classroomStatus.textContent='課堂已結束；請至 Firebase 控制台清除不需要的課堂資料。';$('#class-end').hidden=true;$('#class-start').disabled=false;$('#class-qr').replaceChildren();$('#class-results').replaceChildren();$('#prep-qr').replaceChildren();}catch{showToast('結束課堂未確認，請檢查連線');}};
+  $('#class-end').onclick=async()=>{if(driveBusy){showToast('正在儲存書信，請稍後再結束課堂');return;}if(!roomReady||!confirm('結束本次課堂？學生畫面將回到黑屏。'))return;try{await sendState('wait',{},true);await backend.db.update(backend.db.ref(backend.d,`classes/${room}`),{active:false,monitor:0,presence:null});monitorUI(0);roomReady=false;driveActive=false;driveToken='';driveCount=0;driveJobs.clear();letterTasks.clear();driveBox.querySelector('[data-picker-key]').value='';driveSteps();cloudStops.splice(0).forEach(stop=>stop());teacherConnected=true;room='';previousTask=null;answerCache={};localMode={mode:'wait',data:{},rev:revision};presence.clear();alerted.clear();scan();updateQuick();classroomStatus.textContent='課堂已結束；請至 Firebase 控制台清除不需要的課堂資料。';$('#class-end').hidden=true;$('#class-start').disabled=false;$('#class-qr').replaceChildren();$('#class-results').replaceChildren();$('#prep-qr').replaceChildren();}catch{showToast('結束課堂未確認，請檢查連線');}};
   if(bc){const prev=bc.onmessage;bc.onmessage=e=>{if(e.data?.collab&&handleCollab(e.data.collab))return;if(e.data?.presence&&(!roomReady)){const p=e.data.presence;ingest('demo-'+p.id,p);return;}if(e.data?.requestState&&!roomReady){bc.postMessage({monitorEpoch});sendDemo({type:'groupCount',count:groupCount});}prev?.(e);};}scanTimer=setInterval(scan,1000);updateQuick();scan();
  }else{
   if(room){pollTimer?.();pollTimer=null;if(!/^[a-f0-9]{24}$/.test(room)){studentView.textContent='課堂連結無效，請重新掃描老師的 QR Code。';return;}}
